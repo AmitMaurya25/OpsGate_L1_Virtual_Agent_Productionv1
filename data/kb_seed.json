@@ -1,0 +1,50 @@
+[
+  {
+    "id": "KB-001",
+    "title": "Corporate VPN & Intranet DNS",
+    "category": "Network",
+    "section": "KB-102 \u00a72.1",
+    "content": "Open Cisco AnyConnect, verify gateway vpn.corp.local, flush local DNS cache (ipconfig /flushdns on Windows or sudo dscacheutil -flushcache on macOS), and check Error 619 vs Error 809.",
+    "chunks": 2
+  },
+  {
+    "id": "KB-002",
+    "title": "Office Wi-Fi 802.1X & Clock Sync",
+    "category": "Network",
+    "section": "KB-105 \u00a71.4",
+    "content": "Sync system clock via NTP, forget Corp-Secure Wi-Fi, and re-authenticate with corporate UPN and client certificate.",
+    "chunks": 2
+  },
+  {
+    "id": "KB-003",
+    "title": "Account Lockout & MFA Sync",
+    "category": "Identity & Access",
+    "section": "KB-301 \u00a73.2",
+    "content": "Verify device clock sync for 6-digit TOTP codes, check Microsoft Authenticator push approval, and escalate lost hardware/phone tokens to IAM-L2.",
+    "chunks": 2
+  },
+  {
+    "id": "KB-004",
+    "title": "Laptop Battery, USB-C Dock & External Display",
+    "category": "Hardware",
+    "section": "KB-404 \u00a71.1",
+    "content": "Power-cycle USB-C dock for 30 seconds, test direct HDMI/USB-C display output, verify 90W+ power delivery adapter, and update Thunderbolt firmware.",
+    "chunks": 2
+  },
+  {
+    "id": "KB-005",
+    "title": "Outlook Profile Rebuild & Shared Printer Spooler",
+    "category": "Software & Apps",
+    "section": "KB-204 \u00a71.2",
+    "content": "Open Control Panel > Mail, create a fresh Outlook profile, sign in with corporate UPN, and restart the Print Spooler service for offline Windows 11 network printers.",
+    "chunks": 2
+  },
+  {
+    "id": "KB-006",
+    "title": "Phishing, Root Certificates & Security Incidents",
+    "category": "Security",
+    "section": "KB-501 \u00a71.0",
+    "content": "Never click suspicious links or share passwords. Install updated corporate root certificates into Trusted Root store and escalate lost/stolen devices as P1 SOC incidents.",
+    "chunks": 2
+  }
+]
