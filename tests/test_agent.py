@@ -128,3 +128,26 @@ def test_long_uploaded_article(system):
     chunks, _ = agent.rag.search("QZ618 renewal")
     assert "QZ618" in chunks[0]["content"]
     assert all(len(chunk["content"]) <= 1200 for chunk in chunks)
+
+
+@pytest.mark.parametrize("status,code,hint", [
+    (401, "invalid_api_key", "GROQ_API_KEY"), (403, "forbidden", "permissions"),
+    (400, "model_decommissioned", "GROQ_MODEL"), (404, "model_not_found", "GROQ_MODEL"),
+    (429, "insufficient_quota", "credits"), (429, "rate_limit_exceeded", "retry"),
+    (503, "service_unavailable", "server error"),
+])
+def test_provider_failure_reports_action_without_exposing_payload(system, status, code, hint):
+    import httpx
+    from groq import Groq
+
+    agent, _, _, _ = system
+
+    def reject(request):
+        return httpx.Response(status, json={"error": {"message": "private request details", "code": code}})
+
+    with httpx.Client(transport=httpx.MockTransport(reject)) as client:
+        agent.model.client = Groq(api_key="test", http_client=client, max_retries=0)
+        response = agent.run("Hello")
+    assert response.route == "model_error"
+    assert f"HTTP {status}" in response.content and hint in response.content
+    assert "private request details" not in response.content
